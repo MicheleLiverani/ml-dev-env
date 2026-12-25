@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install the prerequisites, as in the README
+      - name: Install the requirements
         run: |
           curl -fsSL https://astral.sh/uv/install.sh | sh
           curl -fsSL https://claude.ai/install.sh | bash
