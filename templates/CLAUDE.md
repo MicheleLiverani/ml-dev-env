@@ -5,12 +5,12 @@ One sentence on what this project does.
 ## Commands
 
 - Set up: `uv sync`
-- Run: `uv run main.py`
+- Run: `uv run my-project`
 - Check: `uv run ruff check && uv run ruff format --check && uv run ty check && uv run pytest`
 
 ## Layout
 
-- `main.py`: entry point
+- `src/my_project/`: the package
 - `tests/`: pytest tests
 
 ## Conventions

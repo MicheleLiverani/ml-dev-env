@@ -407,7 +407,7 @@ install_vscode() {
   note installed "VS Code extensions"
 
   if [ "$WSL" = yes ]; then
-    note next "add the settings below in VS Code (Preferences: Open User Settings (JSON))"
+    note next "in VS Code, run Preferences: Open User Settings (JSON) and add config/vscode-settings.json:"
     cat "$REPO/config/vscode-settings.json"
   elif [ "$OS" = macos ]; then
     merge_json "$REPO/config/vscode-settings.json" "$HOME/Library/Application Support/Code/User/settings.json"

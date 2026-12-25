@@ -3,14 +3,18 @@ name = "my-project"
 version = "0.1.0"
 description = "Describe the project"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 dependencies = []
+
+[project.scripts]
+my-project = "my_project:main"
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
 
 [dependency-groups]
 dev = ["pytest", "ruff", "ty"]
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
 
 [tool.ruff.lint]
 extend-select = [

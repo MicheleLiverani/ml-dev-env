@@ -9,12 +9,11 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY . .
-RUN uv sync --locked --no-dev
+RUN uv sync --locked --no-dev --no-editable
 
 FROM python:${PYTHON_VERSION}-slim
 RUN useradd --create-home app
-COPY --from=builder /app /app
-WORKDIR /app
+COPY --from=builder /app/.venv /app/.venv
 ENV PATH="/app/.venv/bin:$PATH"
 USER app
-CMD ["python", "main.py"]
+CMD ["my-project"]

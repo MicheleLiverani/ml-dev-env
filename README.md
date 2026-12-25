@@ -46,11 +46,16 @@ Your own values always win, and a changed file is first copied to
 ```bash
 uv init my-project
 cp -R ml-dev-env/templates/. my-project/
-cd my-project
+```
+
+Replace `my-project` and `my_project` with your project's name in
+`pyproject.toml`, `Dockerfile` and `CLAUDE.md`. Then, in the project folder:
+
+```bash
 uv sync
 uvx prek install
 ```
 
-Then set the name in `pyproject.toml`, add a test in `tests/`, and commit
+Add a first test in `tests/` (pytest fails when there are none) and commit
 `uv.lock`. The templates cover Ruff, ty, pytest, Docker, Git hooks, GitHub
 Actions and Dependabot.
