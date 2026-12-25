@@ -1,0 +1,21 @@
+{
+  "recommendations": [
+    "ms-python.python",
+    "ms-python.debugpy",
+    "astral-sh.ty",
+    "charliermarsh.ruff",
+    "njpwerner.autodocstring",
+    "ms-toolsai.jupyter",
+    "anthropic.claude-code",
+    "ms-azuretools.vscode-containers",
+    "ms-vscode-remote.remote-containers",
+    "ms-vscode-remote.remote-ssh",
+    "eamodio.gitlens",
+    "usernamehw.errorlens",
+    "editorconfig.editorconfig",
+    "tamasfe.even-better-toml",
+    "redhat.vscode-yaml",
+    "timonwong.shellcheck",
+    "github.vscode-github-actions"
+  ]
+}
