@@ -66,7 +66,7 @@ apt_install() {
     run sudo apt-get update
     APT_UPDATED=yes
   fi
-  run sudo apt-get install -y "$@"
+  run sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y "$@" # never open dialogs
 }
 
 package() { # package COMMAND APT_NAME BREW_NAME
