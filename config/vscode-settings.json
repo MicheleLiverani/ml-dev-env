@@ -1,0 +1,19 @@
+{
+  "workbench.colorTheme": "Dark Modern",
+  "chat.disableAIFeatures": true,
+  "python.languageServer": "None",
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "autoDocstring.docstringFormat": "numpy",
+  "editor.rulers": [88],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.autoSave": "onFocusChange",
+  "python.testing.pytestEnabled": true
+}
