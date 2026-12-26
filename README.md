@@ -55,7 +55,7 @@ It goes through these steps:
 | `~/.config/Code/User/keybindings.json` | On Linux (not WSL2) with an Italian keyboard: shortcuts for terminal, comment and indent. Added only if you have none |
 
 If VS Code is installed, the script also adds the extensions listed in
-`config/vscode-extensions.json` and removes the Copilot extensions.
+`vscode/extensions.json` and removes the Copilot extensions.
 
 Your own values always win, and a changed file is first copied to
 `<file>.backup-<date>`.

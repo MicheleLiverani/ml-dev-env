@@ -277,10 +277,10 @@ copy_configuration() {
   merge_json "$REPO/claude/settings.json" "$HOME/.claude/settings.json"
   update_file "$REPO/claude/python-format.sh" "$HOME/.claude/hooks/python-format.sh"
   update_file "$REPO/claude/numpy-docstrings/SKILL.md" "$HOME/.claude/skills/numpy-docstrings/SKILL.md"
-  if [ -e "$ruff" ] && ! cmp -s "$REPO/config/ruff.toml" "$ruff"; then
-    note warning "$ruff is your own, so it was kept; ours is $REPO/config/ruff.toml"
+  if [ -e "$ruff" ] && ! cmp -s "$REPO/ruff/ruff.toml" "$ruff"; then
+    note warning "$ruff is your own, so it was kept; ours is $REPO/ruff/ruff.toml"
   else
-    update_file "$REPO/config/ruff.toml" "$ruff"
+    update_file "$REPO/ruff/ruff.toml" "$ruff"
   fi
 }
 
@@ -294,7 +294,7 @@ configure_vscode() {
 
   local extension wanted installed
   # The list of extensions to install.
-  wanted=$(sed -n 's/^ *"\([^" ]*\.[^" ]*\)",*$/\1/p' "$REPO/config/vscode-extensions.json")
+  wanted=$(sed -n 's/^ *"\([^" ]*\.[^" ]*\)",*$/\1/p' "$REPO/vscode/extensions.json")
   installed=$("$code" --list-extensions)
   for extension in $wanted; do
     if ! grep -qix "$extension" <<<"$installed"; then run "$code" --install-extension "$extension"; fi
@@ -305,18 +305,18 @@ configure_vscode() {
   note current "VS Code extensions"
 
   if [ "$WSL" = yes ]; then
-    note next "in VS Code, run Preferences: Open User Settings (JSON) and add config/vscode-settings.json:"
-    cat "$REPO/config/vscode-settings.json"
+    note next "in VS Code, run Preferences: Open User Settings (JSON) and add vscode/settings.json:"
+    cat "$REPO/vscode/settings.json"
   elif [ "$OS" = macos ]; then
-    merge_json "$REPO/config/vscode-settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
+    merge_json "$REPO/vscode/settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
   else
-    merge_json "$REPO/config/vscode-settings.json" "$HOME/.config/Code/User/settings.json"
+    merge_json "$REPO/vscode/settings.json" "$HOME/.config/Code/User/settings.json"
     install_keybindings "$HOME/.config/Code/User/keybindings.json"
   fi
 }
 
 install_keybindings() { # install_keybindings DESTINATION: Italian keyboards only
-  local ours="$REPO/config/vscode-keybindings.json"
+  local ours="$REPO/vscode/keybindings.json"
   if ! grep -qsE '^XKBLAYOUT="?it(,|"|$)' /etc/default/keyboard; then return; fi
   if [ -e "$1" ] && ! cmp -s "$ours" "$1"; then
     note warning "$1 is your own, so it was kept; ours is $ours"
