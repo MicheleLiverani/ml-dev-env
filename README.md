@@ -52,6 +52,7 @@ It goes through these steps:
 | `~/.claude/skills/numpy-docstrings/` | NumPy docstring skill |
 | `~/.config/ruff/ruff.toml` | Added only if you have none |
 | VS Code user settings | Adds missing settings, if VS Code is installed (on WSL2, prints them for you to add) |
+| `~/.config/Code/User/keybindings.json` | On Linux (not WSL2) with an Italian keyboard: shortcuts for terminal, comment and indent. Added only if you have none |
 
 If VS Code is installed, the script also adds the extensions listed in
 `config/vscode-extensions.json` and removes the Copilot extensions.

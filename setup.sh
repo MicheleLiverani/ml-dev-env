@@ -311,6 +311,17 @@ configure_vscode() {
     merge_json "$REPO/config/vscode-settings.json" "$HOME/Library/Application Support/Code/User/settings.json"
   else
     merge_json "$REPO/config/vscode-settings.json" "$HOME/.config/Code/User/settings.json"
+    install_keybindings "$HOME/.config/Code/User/keybindings.json"
+  fi
+}
+
+install_keybindings() { # install_keybindings DESTINATION: Italian keyboards only
+  local ours="$REPO/config/vscode-keybindings.json"
+  if ! grep -qsE '^XKBLAYOUT="?it(,|"|$)' /etc/default/keyboard; then return; fi
+  if [ -e "$1" ] && ! cmp -s "$ours" "$1"; then
+    note warning "$1 is your own, so it was kept; ours is $ours"
+  else
+    update_file "$ours" "$1"
   fi
 }
 
