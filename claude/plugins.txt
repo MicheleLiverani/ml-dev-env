@@ -1,0 +1,8 @@
+# Claude Code plugins that setup.sh installs, one per line:
+# PLUGIN MARKETPLACE REPOSITORY
+# Removing a line does not uninstall the plugin.
+astral astral-sh astral-sh/agent-plugins
+superpowers claude-plugins-official anthropics/claude-plugins-official
+context7 claude-plugins-official anthropics/claude-plugins-official
+security-guidance claude-plugins-official anthropics/claude-plugins-official
+claude-md-management claude-plugins-official anthropics/claude-plugins-official

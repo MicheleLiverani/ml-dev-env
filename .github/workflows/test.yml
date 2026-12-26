@@ -1,0 +1,34 @@
+name: Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck setup.sh claude/python-format.sh
+
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the requirements
+        run: |
+          curl -fsSL https://astral.sh/uv/install.sh | sh
+          curl -fsSL https://claude.ai/install.sh | bash
+      - name: First run
+        run: ./setup.sh
+      - name: Second run
+        run: ./setup.sh

@@ -1,0 +1,17 @@
+[lint]
+extend-select = [
+  "D", "D417",
+  "DOC102", "DOC201", "DOC202", "DOC402", "DOC403", "DOC501", "DOC502",
+  "I", "UP", "B", "SIM",
+]
+preview = true
+explicit-preview-rules = true
+
+[lint.pydocstyle]
+convention = "numpy"
+
+[lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[format]
+docstring-code-format = true
