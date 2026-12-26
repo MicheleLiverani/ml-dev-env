@@ -6,6 +6,10 @@
     "command": "workbench.action.terminal.toggleTerminal"
   },
   {
+    "key": "ctrl+shift+[Semicolon]",
+    "command": "workbench.action.terminal.new"
+  },
+  {
     "key": "ctrl+[Backslash]",
     "command": "editor.action.commentLine",
     "when": "editorTextFocus && !editorReadonly"
