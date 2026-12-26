@@ -37,8 +37,8 @@ It goes through these steps:
 1. **Base tools:** `git`, `curl`, `whiptail` (and Homebrew on macOS)
 2. **Python**, through uv
 3. **Ruff and ty**, through uv
-4. **Configuration** (below), including the `astral`, `docker-skills` and
-   `security-guidance` plugins for Claude Code and the VS Code extensions
+4. **Configuration** (below), including the Claude Code plugins listed in
+   `claude/plugins.txt` and the VS Code extensions
 5. **Optional tools**, chosen from a menu: jq, ripgrep, fd, fzf, bat, tree, htop,
    tmux, gh, ShellCheck, prek, Betterleaks
 

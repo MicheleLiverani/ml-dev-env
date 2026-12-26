@@ -250,15 +250,17 @@ install_ruff_and_ty() {
 }
 
 install_claude_plugins() {
-  local installed
+  local installed plugin marketplace repository
   if ! has claude; then
     note next "install Claude Code (see README.md), then rerun this script to add its plugins"
     return
   fi
   installed=$(claude plugin list)
-  add_plugin astral astral-sh astral-sh/agent-plugins
-  add_plugin docker-skills docker docker/skills
-  add_plugin security-guidance claude-plugins-official anthropics/claude-plugins-official
+  # Read on descriptor 3, so that claude cannot consume the rest of the list.
+  while read -r plugin marketplace repository <&3 || [ -n "$plugin" ]; do
+    case $plugin in '' | '#'*) continue ;; esac
+    add_plugin "$plugin" "$marketplace" "$repository"
+  done 3<"$REPO/claude/plugins.txt"
 }
 
 add_plugin() { # add_plugin PLUGIN MARKETPLACE REPOSITORY
