@@ -54,26 +54,18 @@ It goes through these steps:
 | VS Code user settings | Adds missing settings, if VS Code is installed (on WSL2, prints them for you to add) |
 
 If VS Code is installed, the script also adds the extensions listed in
-`templates/.vscode/extensions.json` and removes the Copilot extensions.
+`config/vscode-extensions.json` and removes the Copilot extensions.
 
 Your own values always win, and a changed file is first copied to
 `<file>.backup-<date>`.
 
 ## Start a project
 
-```bash
-uv init my-project
-cp -R ml-dev-env/templates/. my-project/
-```
-
-Replace `my-project` and `my_project` with your project's name in
-`pyproject.toml`, `Dockerfile` and `CLAUDE.md`. Then, in the project folder:
+The project templates are a [Cookiecutter](https://cookiecutter.readthedocs.io/)
+template in their own repository, `ml-project-template`. From a local clone:
 
 ```bash
-uv sync
-uvx prek install
+uvx cookiecutter path/to/ml-project-template
 ```
 
-Add a first test in `tests/` (pytest fails when there are none) and commit
-`uv.lock`. The templates cover Ruff, ty, pytest, Docker, Git hooks, GitHub
-Actions and Dependabot.
+Its README has the remaining steps.

@@ -16,6 +16,7 @@
     "tamasfe.even-better-toml",
     "redhat.vscode-yaml",
     "timonwong.shellcheck",
-    "github.vscode-github-actions"
+    "github.vscode-github-actions",
+    "vscode-icons-team.vscode-icons"
   ]
 }

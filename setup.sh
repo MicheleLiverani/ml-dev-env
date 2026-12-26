@@ -293,8 +293,8 @@ configure_vscode() {
   if ! has code; then code="$app/Contents/Resources/app/bin/code"; fi
 
   local extension wanted installed
-  # One list: the extensions the project template recommends.
-  wanted=$(sed -n 's/^ *"\([^" ]*\.[^" ]*\)",*$/\1/p' "$REPO/templates/.vscode/extensions.json")
+  # The list of extensions to install.
+  wanted=$(sed -n 's/^ *"\([^" ]*\.[^" ]*\)",*$/\1/p' "$REPO/config/vscode-extensions.json")
   installed=$("$code" --list-extensions)
   for extension in $wanted; do
     if ! grep -qix "$extension" <<<"$installed"; then run "$code" --install-extension "$extension"; fi
